@@ -10,6 +10,8 @@ print(f"Loaded {len(products)} products.")
 for p in products:
     if p.get('_src_img'):
         p['images'] = [p['_src_img']]
+    if 'yadea' in p.get('name', '').lower():
+        p['brand'] = 'YADEA'
 
 with open('assets/js/catalog.js', 'r', encoding='utf-8') as f:
     content = f.read()
@@ -29,7 +31,8 @@ var CATEGORIES = [
   { id:'budmaterialy', name:'Будматеріали',   desc:'Все для ремонту', img:'assets/images/будматеріали.jpg' },
   { id:'instrument',   name:'Інструменти',      desc:'Електро та ручний', img:'assets/images/інструменти.jpg' },
   { id:'posud',        name:'Посуд',          desc:'Все для кухні', img:'assets/images/для  дому.jpg' },
-  { id:'gospodarchi',  name:'Господарчі товари',      desc:'Для саду і городу', img:'assets/images/для  дому.jpg' }
+  { id:'gospodarchi',  name:'Господарчі товари',      desc:'Для саду і городу', img:'assets/images/для  дому.jpg' },
+  { id:'transport',    name:'Електротранспорт',       desc:'Скутери, електроскутери', img:'assets/images/транспорт.jpg' }
 ];
 
 var PRODUCTS = """ + json.dumps(products, ensure_ascii=False, indent=2) + """;
@@ -67,6 +70,12 @@ for (var cat in BRANDS) {
         });
     } else if (cat === 'technika') {
         rawBrands = rawBrands.filter(function(b) { return b.toLowerCase().includes('grunhelm'); });
+    } else if (cat === 'transport') {
+        var allowedTrans = ['forte', 'yadea'];
+        rawBrands = rawBrands.filter(function(b) {
+            var bLower = b.toLowerCase();
+            return allowedTrans.some(function(al) { return bLower.includes(al); });
+        });
     }
     
     var brandsList = rawBrands.sort(function(a, b) {
